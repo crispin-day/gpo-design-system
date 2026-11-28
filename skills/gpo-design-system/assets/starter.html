@@ -1,9 +1,10 @@
 <!doctype html>
-<!-- Good People Only: A State of Play. Minimal correct skeleton.
-     The ground, cursor, type voices, and the 2px structural rule are already right.
-     Build on top of this rather than starting from a blank page, because the
-     defaults you would otherwise inherit (white ground, hand cursor, rounded
-     cards) are all on the Never list. -->
+<!-- Good People Only: Toy Box. Minimal correct skeleton.
+     Newsprint ground, red dot cursor, sticky nav with a 1px ink rule, a page
+     head (kicker, display title with red full stop, lead), a numbered list
+     and the ink footer bar are already right. Build on this rather than a
+     blank page: the defaults you would otherwise inherit (white ground, hand
+     cursor, rounded cards, soft shadows) are all off-brand. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,97 +12,60 @@
 <title>Good People Only</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .in { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--page-pad-x); }
 
-  .page {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0 var(--page-pad-x);
-  }
+  /* Sticky nav: newsprint, 1px ink rule, mark left, links right */
+  header.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  header.top .in { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; min-height: 64px; flex-wrap: wrap; padding-block: 10px; }
+  header.top img { width: 32px; height: 32px; display: block; }
+  nav { display: flex; flex-wrap: wrap; }
+  nav a { position: relative; padding: 6px clamp(10px, 1.7vw, 24px); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+  nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease); }
+  nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
 
-  /* Structural break at the header bottom. The only heavy rule in the system. */
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-5) 0;
-    border-bottom: 2px solid var(--ink);
-  }
-  header img { width: 44px; height: auto; display: block; }
-  nav { display: flex; gap: var(--space-5); }
-  nav a {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: var(--tr-widest);
-    color: var(--dim);
-  }
+  /* Page head */
+  .ph { padding-block: clamp(56px, 7vw, 100px) clamp(40px, 5vw, 72px); }
 
-  /* Frameless by default. Space and typography separate sections, not boxes. */
-  section { padding: clamp(48px, 7vw, 88px) 0; }
+  /* Numbered rows: only where the list is countable */
+  .row { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto 28px; gap: 0 16px; padding: 28px 0 30px; border-bottom: 1px solid var(--hair); align-items: start; }
+  .row:last-child { border-bottom: 0; }
+  .row .n { font-family: var(--font-mono); font-size: 11px; color: var(--dim); padding-top: 14px; }
+  .row h3 { margin: 0; font-size: var(--row-title); font-weight: 800; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+  .row p { margin: 12px 0 0; font-size: 15px; color: var(--body-copy); }
+  .row .t { font-size: 11px; letter-spacing: .2em; color: var(--dim); padding-top: 14px; text-transform: uppercase; }
+  .row .a { padding-top: 10px; font-size: 18px; color: var(--dim); transition: translate var(--dur-base) var(--ease); }
+  .row:hover .a { translate: 3px -3px; color: var(--red); }
+  @media (max-width: 700px) { .row { grid-template-columns: 40px minmax(0, 1fr) 20px; } .row .t { display: none; } }
 
-  h1 { font-size: clamp(36px, 8vw, 96px); }
-
-  .lede {
-    max-width: var(--max-w-read);
-    margin-top: var(--space-5);
-    color: var(--dim);
-    font-size: var(--text-md);
-  }
-
-  /* Company voice: italic, with the one emphasized word upright and red. */
-  .quote {
-    font-weight: 600;
-    font-style: italic;
-    font-size: clamp(30px, 4vw, 56px);
-    letter-spacing: -0.015em;
-    line-height: var(--lh-snug);
-    max-width: 18ch;
-  }
-  .quote .mark { font-style: normal; }
-
-  footer { border-top: 2px solid var(--ink); padding: var(--space-7) 0; }
-  .meta { font-size: var(--text-sm); color: var(--dim); }
+  footer { background: var(--ink); color: var(--on-ink); font-size: 11px; letter-spacing: .2em; }
+  footer .in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 22px; }
 </style>
 </head>
 <body>
-  <div class="page">
+<header class="top"><div class="in">
+  <a href="/"><img src="logos/logo-knockout.png" alt="Good People Only home"></a>
+  <nav aria-label="Main">
+    <a href="/management">Management</a><a href="/label">Label</a><a href="/brands">Brands</a>
+    <a href="/ventures" aria-current="page">Ventures</a><a href="/about">About</a><a href="/contact">Contact</a>
+  </nav>
+</div></header>
 
-    <header>
-      <img src="logos/logo-knockout.png" alt="Good People Only">
-      <nav>
-        <a href="#">Management</a>
-        <a href="#">Label</a>
-        <a href="#">Brands</a>
-        <a href="#">Affiliates</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-      </nav>
-    </header>
-
-    <section>
-      <!-- Setup and punchline: a quiet tracked-caps line hands off to the payoff. -->
-      <p class="label">Working in a State of Play</p>
-      <h1>Where brands meet culture<span class="wordmark-period">.</span></h1>
-      <p class="lede">
-        Short declaratives. Concrete nouns. The confidence of understatement.
-        The roster is chosen, not collected.
-      </p>
-    </section>
-
-    <section>
-      <p class="quote">
-        The most powerful marketing isn't advertising. It's <span class="mark">culture</span>.
-      </p>
-    </section>
-
-    <footer>
-      <p class="meta">Toronto · Los Angeles</p>
-      <p class="meta">contact@goodpeopleonly.com</p>
-    </footer>
-
+<main>
+  <div class="in ph">
+    <p class="kick">Ventures &amp; partnerships</p>
+    <h1 class="big">What we're building<span class="d">.</span></h1>
+    <p class="lead">Short declaratives. Concrete nouns. One idea per sentence.</p>
   </div>
+  <hr class="rule">
+  <div class="in">
+    <a class="row" href="#"><span class="n">01</span><div><h3>Good Merch Only</h3><p>Full service global merchandising and product development.</p></div><span class="t">Merchandise</span><span class="a">↗</span></a>
+    <a class="row" href="#"><span class="n">02</span><div><h3>MonteraHQ</h3><p>Partnership technology, built and run in house.</p></div><span class="t">Technology platform</span><span class="a">↗</span></a>
+  </div>
+</main>
+
+<footer><div class="in"><span>© 2026 GOOD PEOPLE ONLY</span><span>TORONTO · LOS ANGELES</span></div></footer>
 </body>
 </html>

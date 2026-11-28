@@ -1,267 +1,242 @@
 ---
 name: gpo-design-system
 description: >-
-  The Good People Only (GPO) brand and style guide, "A State of Play". Use whenever
+  The Good People Only (GPO) brand and style guide, "Toy Box". Use whenever
   producing or reviewing visual material for Good People Only, goodpeopleonly.com,
-  Good People Record Co., GPO Brands, or GPO Management, including web pages, landing
+  Good People Record Co., GPO Management or GPO Brands, including web pages, landing
   pages, decks, one-sheets, pitch documents, social assets, email signatures, and any
   HTML/CSS/React work in the good-people-only repo. Also use when asked whether
-  something is "on brand" for GPO, when writing GPO copy, or when recoloring partner
-  logos for GPO materials. Reach for this even when the request never says "brand" or
+  something is "on brand" for GPO, when writing GPO copy, or when placing partner
+  logos in GPO materials. Reach for this even when the request never says "brand" or
   "design system", because GPO's rules are prescriptive and deliberately unlike
   default modern styling, so anything built without them will be wrong in predictable
   ways.
 ---
 
-# GPO Design System: A State of Play
+# GPO Design System: Toy Box
 
-Good People Only is a boutique artist management company, record label, and brand
-partnership agency. Its identity is called **A State of Play**: work approached with
-the seriousness of craft and the looseness of play. Visually it draws from warm-paper
-editorial print and Bauhaus geometric posters.
+Good People Only is a boutique artist management company, record label and label
+services operation, with a brand partnership agency (Good People Culture) and a set of
+ventures around it. Its identity is called **Toy Box**: a newsprint page, warm ink,
+one red, and a handful of solid geometric toys you can knock about.
 
-The register is **playful and intentional, never childish**. Play shows up as geometry
-in motion, a wink of red, a punchline in the copy. It never shows up as bounce
-physics, cartoon energy, or decoration for its own sake.
+The register is **playful and intentional, never childish**. Play shows up as five
+solid shapes that react when you touch them, a red full stop, a punchline in the copy.
+It never shows up as cartoon energy, mascots, or decoration for its own sake.
+
+Toy Box replaced "A State of Play" (cream paper, red contour rings) in November 2026.
+If you find State of Play material, cream `#EEE7D7`, or contour rings anywhere, it is
+retired: do not copy from it.
 
 This guide is prescriptive. The rules came from a founder who rejected specific things
 by name, so the "Never" list is as binding as the palette.
 
 ## Before you build anything
 
-1. Read the tokens in `assets/tokens.css` and paste them in rather than retyping hex
-   values. Hand-typed colors drift, and this palette has no near-neighbours that pass
-   contrast on cream.
-2. For web work, start from `assets/starter.html`, which is a correct skeleton with
-   the cursor, ground, and type already right.
+1. Paste the tokens from `assets/tokens.css` rather than retyping hex values.
+2. For web work, start from `assets/starter.html`: the ground, cursor, nav, page head,
+   list rows and footer are already right.
 3. Build.
-4. Run the self-check at the bottom of this file before you deliver. Most failures
-   here are not taste failures, they are the five or six specific things listed there.
+4. Run the self-check at the bottom of this file before you deliver.
 
-If you need the full source document, it is `references/brand-guide.md`. Read it when
-you are doing something the summary below does not cover: the contour motif in detail,
-photography treatment, the logo motion spec, or the full copy voice. For how the live
-site actually implements this, including tokens that exist in code but should not be
-used, read `references/implementation.md`.
+The full source document is `references/brand-guide.md`. Read it for anything the
+summary below does not cover: exact toy sizes and physics, component specs, the full
+type table. For how the live site implements this, read `references/implementation.md`.
 
 ## The default failure mode
 
 The most likely wrong output is a competent generic modern website: white background,
-rounded cards with soft shadows, a blue or gradient accent, pill buttons, a sans-serif
-system font, and em dashes in the copy. Every one of those is off-brand here.
+rounded cards with soft shadows, a blue or gradient accent, pill buttons, a system
+sans-serif, sentence-case headings, and em dashes in the copy. Every one of those is
+off-brand here.
 
-GPO is cream paper, square corners, frameless sections, one geometric typeface, and
-red used the way a printer would use a second ink: sparingly, because it costs extra.
-Hold that image and most decisions follow.
+GPO is a newsprint grey page, heavy uppercase Jost, 1px ink rules, square corners,
+frameless sections, and red used the way a printer uses a second ink: on the full
+stop, the arrow, the dot. The only large colour is one red toy in the homepage box.
 
 ## Color
 
-Nothing is pure black or pure white. The ground is always cream.
+Nothing is pure black or pure white. Contrast is against newsprint.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--ink` | `#1A1A18` | Text, rules, the logo, recolored partner logos. Warm near-black. 14.9:1 on paper. |
-| `--paper` | `#EEE7D7` | The ground. Every surface is this cream. |
-| `--paper-2` | `#E7DFCB` | Slightly deeper cream for subtle layering. |
-| `--red` | `#D0130F` | Punctuation only. 4.51:1, so large or bold text and marks only, never body text. |
-| `--green` | `#00712C` | Reserve accent. Almost never used. Do not introduce it without a reason. |
-| `--dim` | `#5F5B50` | Secondary text. Body-safe at 5.50:1. |
-| `--border-1` | `#DBD3BE` | Hairline on cream, used sparingly. |
-| `--border-2` | `#C6BCA2` | Stronger hairline on cream. |
+| `--paper` | `#E4E4DF` | Newsprint. The ground. Every surface. |
+| `--paper-2` | `#D9D9D2` | Photo wells and placeholders. |
+| `--ink` | `#1A1A18` | Text, rules, logo, toys, buttons, footer bar. 13.66:1. |
+| `--body-copy` | `#3D3D37` | Long-form body text. 8.57:1. |
+| `--dim` | `#56564F` | Kickers, labels, captions. 5.80:1. |
+| `--red` | `#D0130F` | Punctuation only. 4.35:1: large or bold marks, never body text. |
+| `--grey` | `#B9B9B1` | The disc toy, form field underlines. Never text. |
+| `--hair` | `#C6C6BE` | Hairlines between list rows. Never text. |
+| `--green` | `#00712C` | Reserve. Not used on the site. |
 
-**Red is punctuation, not paint.** It appears on the smallest unit that carries the
-meaning: one word in a sentence, the period after the wordmark, an arrow, a 6px dot,
-the cursor, a focus outline. The reason is contrast economy. Red at `#D0130F` only
-clears 4.51:1 on cream, so it is legible as a mark and illegible as a wash, and one
-red element per viewport is what makes that element read as the point.
-
-Never use red for backgrounds, button fills, panels, section borders, or body text,
-and never let two red elements compete in one viewport.
-
-**Grey ramp caution.** A neutral grey ramp exists in the site's CSS, inherited from a
-white-ground design. On cream those greys sit near 1:1 contrast and disappear. For
-anything that must be visible, use `--ink`, `--dim`, or the two cream-derived borders.
+**Red is punctuation, not paint.** Allowed: the full stop after a statement headline
+or the wordmark, arrows (↗), 6px dots, the red half-disc toy in the hero, the cursor,
+the focus outline, form error text. Never backgrounds, button fills, panels, borders,
+or body text, and never two red elements competing in one viewport (the hero's
+half-disc plus the wordmark's full stop is the one sanctioned pair).
 
 ## Typography
 
-One family carries the identity: **Jost**, an open revival of Futura, the geometric
-face of the reference material. Fallback stack:
-`Jost, "Futura", "Avenir Next", "Century Gothic", system-ui, sans-serif`. Futura PT is
-an acceptable paid substitute.
+One family carries the identity: **Jost** (variable, an open revival of Futura).
+Fallback `Jost, "Futura", "Avenir Next", "Century Gothic", system-ui, sans-serif`.
 
-**JetBrains Mono** exists for data-like fragments only: timestamps, catalogue numbers.
-Never for navigation, labels, or headings.
+**JetBrains Mono** is the second voice for small labels and data only: list numbers
+(01), section labels ("STATEMENT"), form labels, back links, genre lines. Never for
+navigation, headings, body or buttons.
 
-| Voice | Spec | Used for |
-|---|---|---|
-| Display | Jost 700, UPPERCASE, tracking -0.025em, line-height 0.92 to 1.0, clamp 36 to 96px | Page titles: "WHERE BRANDS MEET CULTURE." |
-| Tracked caps label | Jost 400 to 500, UPPERCASE, 12px, tracking 0.22em, `--dim` | Kickers, eyebrows, section labels |
-| Body | Jost 400, 16 to 18px, line-height 1.55, `--dim` | Paragraphs, card copy |
-| Company voice | Jost 600 italic, 30 to 56px, tracking -0.015em, ink, with the one emphasized word set upright and red inside the italic | Pull quotes |
+| Voice | Spec |
+|---|---|
+| Display | Jost 800, UPPERCASE, `clamp(48px, 7vw, 96px)`, tracking -0.01em, line-height 0.92, `text-wrap: balance` |
+| Hero wordmark | Jost 800, UPPERCASE, `clamp(24px, 5vw, 76px)`, tracking 0.06em, ink with red full stop |
+| Kicker | Jost 500, UPPERCASE, 12px, tracking 0.24em, `--dim` |
+| Nav and button | Jost 600, UPPERCASE, 13px, tracking 0.22em to 0.24em |
+| Lead | Jost 400, 18px, line-height 1.55, `--body-copy`, max 540px |
+| Body | Jost 400, 16 to 17px, line-height 1.65 to 1.7, `--body-copy` |
+| Mono label | JetBrains Mono 11px, tracking 0.24em, `--dim` |
 
-Display type is uppercase. Sentence-case display is not used. Headings get
-`text-wrap: balance`, body measure runs 62 to 68ch.
-
-The house rhythm is setup and punchline: a quiet tracked-caps line hands off to the
-wordmark or the payoff. "Surround yourself with" resolves into "GOOD PEOPLE ONLY."
+Display type is uppercase. Statement headlines end in a red full stop ("WHERE BRANDS
+MEET CULTURE."); labels and names do not ("MANAGEMENT", "WHO WE ARE"). The house
+rhythm is setup and punchline: kicker "Surround yourself with" hands off to
+"GOOD PEOPLE ONLY."
 
 ## Logo
 
-The mark is a solid ink disc with **GOOD** stacked as **GO / OD** knocked out of it,
-so the background shows through the letterforms. The knockout is the point: the logo
-contains no white, ever. On cream, cream shows through. On ink, use the white disc.
+A solid ink disc with **GOOD** stacked as **GO / OD** knocked out, so the ground shows
+through. The logo contains no white, ever. On ink, use the white disc.
 
-Files are in `assets/logos/`:
-
-| File | Use on |
+| File (`assets/logos/`) | Use on |
 |---|---|
-| `logo-knockout.png` | Cream and paper grounds. The default. |
+| `logo-knockout.png` | Newsprint and light grounds. The default. |
 | `logo-circle-black.png` | Favicon source, one-color contexts. |
 | `logo-circle-white.png` | Ink and dark grounds. |
 | `wordmark-good-black.png` / `-white.png` | Rare, small lockups. |
 
-Clear space is at least 25% of the disc diameter on all sides. Minimum size 24px.
-Never recolor the disc red or green, and never put a white plate behind it. In
-interactive contexts the disc may spin on hover at 100 degrees per second, and on exit
-it must unwind back to zero rather than snap.
+Clear space 25% of the diameter. Minimum 24px (the nav uses 32px). Never recolor it
+red or green, never put a white plate behind it. In the nav it turns one revolution on
+hover (3.6s linear). In the homepage hero it is the cursor.
 
-The company name set in type always takes a red period: the words are ink, the period
-is red. "GOOD PEOPLE ONLY."
+The company name set in type always takes a red full stop: "GOOD PEOPLE ONLY."
 
-## The contour motif
+## The Toy Box (the motif)
 
-The system has exactly one graphic device: roughly 20 nested contours that morph from
-circle at the center to squircle at the edge, drawn in red at about 0.44% of field
-size stroke weight, grown outward from the logo disc. It reads as a record's grooves
-and a playing field at once.
+The single graphic device: **five solid toys**. Squircle (ink, 26% radius), disc
+(grey), triangle (ink), half-disc (red, flat side down), pill (ink). Solid fills only:
+no outlines, gradients, shadows, faces or texture.
 
-On the homepage hero it is alive on canvas: it breathes slowly, winds under the
-pointer, and a click drops a needle-drop pulse that rolls outward. Everywhere else it
-is a single static ink contour trace, such as the outline that draws itself around
-roster photo tiles on hover. In print or static layouts a single low-density red
-contour ring set may anchor a cover or divider.
+On the homepage hero they move under physics: with a mouse, the logo replaces the
+cursor and knocks them about; on touch a tap nudges them; under reduced motion they
+are drawn once and stay still. That hero is the system's one motion moment.
 
-One field per surface, maximum. Do not fill it, do not shadow it, do not render it in
-green, and do not invent a second motif. It is an identity mark, not a texture.
+Everywhere else the toys may appear still, as composed solid shapes anchoring a cover,
+slide or divider. One box per surface, maximum. They never move anywhere else.
+
+Words laid over the toys carry a hard newsprint outline, drawn as SVG text with the
+stroke under the fill and clipped so pointed letters square off. Never stacked
+text-shadows (they stair-step) and never `-webkit-text-stroke` (it spikes on W and N).
 
 ## Layout
 
-- Max content width 1440px. Page padding `clamp(16px, 3vw, 40px)`. Reading measure 680px.
-- **Frameless by default.** Sections separate by whitespace and typography, not boxes.
-  Card frames were explicitly removed from the site's inquiry sections. Do not add
-  boxes, panels, or bordered cards unless information genuinely needs containment.
-- Major structural breaks use a 2px solid ink rule, at the page header bottom and the
-  CTA top. That is the only heavy rule in the system.
-- Hairlines are for row separation inside lists only.
-- Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128 / 192px. Section
-  padding lives around `clamp(48px, 7vw, 88px)`.
-- Corners are square. The exceptions are the photo-tile superellipse at 7% / 5.6% and
-  actual circles. No 8px-radius card aesthetics.
+- Max width 1520px. Page padding `clamp(16px, 2.8vw, 40px)`.
+- Page head: kicker, display title 18px below, optional lead 28px below, then a
+  full-bleed **1px ink rule**. The nav bar has the same 1px rule. There is no 2px rule.
+- Frameless sections: space and rules separate, never boxes or panels.
+- Hairlines (`--hair`) separate rows inside lists only.
+- Corners are square. Exceptions: roster photo tiles (12px), circles, the toys.
+- Numbered rows (01 in mono) only where the list is countable.
+- Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128 / 192px.
+
+## Components
+
+- **Nav:** sticky, newsprint, 1px ink rule, mark left, six links right (Management,
+  Label, Brands, Ventures, About, Contact), 2px underline grows on hover and current
+  page. Under 860px: a MENU button opening a full-screen panel of the links in display
+  type, a red full stop marking the current page.
+- **Footer:** one ink bar, "© 2026 GOOD PEOPLE ONLY" and "TORONTO · LOS ANGELES",
+  11px, tracking 0.2em, `#C9C9C2`.
+- **Button:** ink fill, newsprint text, 13px uppercase 0.24em, 20px by 32px padding,
+  square, arrow after the label that nudges up-right on hover. One per page at most.
+- **Link with arrow:** ink label, red ↗ that nudges 3px on hover.
+- **Roster tile:** 4:5 photo, 12px radius, scales to 1.04 on hover, name and genre below.
+- **Form:** mono labels, underline-only fields (grey, ink on focus), ink SEND button.
 
 ## Motion
 
-Motion is the play in the system, and it is rationed.
-
-- **One payoff per surface.** The homepage's payoff is the needle-drop field. A
-  subpage's payoff is the ink trace drawing around a photo. Do not stack effects.
-- Easing `cubic-bezier(0.2, 0.8, 0.4, 1)`, durations 160ms fast, 240ms base, 480ms slow.
-- Entrances are a 16px fade-up over 600ms with a 60ms stagger. Nothing flies, bounces,
-  or rotates in.
-- Link hover grows a 1px underline left to right via `transform: scaleX`, 240ms.
-- Continuous motion is allowed only where it is content: the hero field, and the
-  client-logo strip on /brands as a 60s linear loop that pauses on hover, carries an
-  edge-fade mask, and falls back to a static wrapped list under reduced motion.
-- All motion is time-based per millisecond, never frame-based, and must respect
-  `prefers-reduced-motion`.
+- One payoff per site: the Toy Box hero. Subpages get small affordances only.
+- Easing `cubic-bezier(0.2, 0.8, 0.4, 1)`. Durations 160 / 240 / 480ms.
+- Entrances: 16px fade-up, 600ms, 60ms stagger.
+- The /brands logo strip is the only continuous loop (60s linear, pauses on hover,
+  static under reduced motion).
+- Everything respects `prefers-reduced-motion`.
 
 ## Cursor, on web
 
-The visitor's presence is the system's atom: a small red disc. One cursor everywhere,
-a 10px red dot as an inline SVG data-URI with the hotspot centered. It does not change
-over clickable elements, because the elements carry their own hover affordance.
-
-Text fields keep a normal caret. Touch is unaffected. Inside the hero field the OS
-cursor is hidden and the canvas draws its own small contour form.
-
-Never reintroduce the hand pointer or size-changing cursors. If you add clickable
-elements, check that no component stylesheet brings back `cursor: pointer`.
+One cursor everywhere: a 10px red dot data-URI cursor. It does not change over
+clickable elements. Text fields keep the caret. In the homepage hero the logo is the
+cursor. Never reintroduce `cursor: pointer`.
 
 ## Photography and partner logos
 
-Artist and people photos are 4:5 portrait tiles with 7% / 5.6% corner radius and a
-cream multiply veil at 12% opacity, so photos sit *in* the paper world rather than on
-top of it. On hover the ink contour trace draws itself around the tile.
+Roster tiles 4:5 with 12px radius; artist pages square with no radius. Photos sit
+straight on newsprint: no veil, duotone, blur or filter. No circle crops of people.
+Illustration and 3D are off-brand.
 
-No blurred image backgrounds, no duotones, no circle or porthole crops.
-Illustration and 3D are off-brand. The contour is the only graphic.
-
-Partner and client logos are always normalized into the system: all fills recolored to
-ink `#1A1A18`, knockout areas to paper `#EEE7D7`, displayed at 72% opacity rising to
-100% on hover. Third-party logos never appear in their own brand colors inside GPO
-materials.
+Partner logos run greyscale at 72% opacity (100% on hover), or recolored to ink in
+static materials. Never in their own brand colors.
 
 ## Voice and copy
 
-Short declaratives. Concrete nouns. The confidence of understatement: "The roster is chosen,
-not collected." Setup and punchline is the rhythm. Emphasis is one red word, chosen
-because it is the word that matters, not for decoration.
+Short declaratives. Concrete nouns. Understatement. Setup and punchline.
 
-**No em dashes or en dashes, ever.** Use commas, colons, or periods. This is absolute
-and it applies to every piece of GPO copy.
+**No em dashes or en dashes, ever.** Commas, colons, full stops.
 
-Avoid AI-inflected filler: "elevate", "seamless", "unlock", "delve", stacked hype
-adjectives, rhetorical throat-clearing. If a sentence could open any company's
-website, cut it.
+Avoid AI filler: "elevate", "seamless", "unlock", "delve", stacked hype adjectives.
+If a sentence could open any company's website, cut it.
 
-Phrases in circulation: "Working in a State of Play", "Surround yourself with GOOD
-PEOPLE ONLY.", "Where brands meet culture.", "Campaigns that don't just reach
-audiences, they mobilize them.", "Separate companies, shared standards."
-
-Locations line is "Toronto · Los Angeles" with an interpunct. Email is
-contact@goodpeopleonly.com. CTAs are direct: "Get in Touch ↗".
+Lines in use: "Surround yourself with GOOD PEOPLE ONLY.", "Where brands meet
+culture.", "What we're building.", "Who we are", "Get in touch". Locations line
+"Toronto · Los Angeles". Email contact@goodpeopleonly.com; brand partnerships go to
+Good People Culture, hello@goodpeopleculture.com.
 
 ## Structure facts
 
-Divisions are Management, Good People Record Co. (label), Brands, and Affiliates
-(Stay Level Records, Stay Level Distribution, The Cabin Recording, Good Merch Only).
-GPO does not run in-house label services; distribution runs through Stay Level.
-Nav order: Management, Label, Brands, Affiliates, About, Contact.
+Divisions: Management, Good People Record Co. (label), Brands (run through Good People
+Culture, the in-house partnerships agency), and Ventures (Good Merch Only, Good People
+Culture, MonteraHQ, Stay Level Distribution, The Cabin Recording, listed A to Z).
+Nav order: Management, Label, Brands, Ventures, About, Contact.
 
 ## Never
 
-These were rejected by the founder by name. Do not reintroduce them, and if a request
-seems to call for one, say so and propose the in-system alternative instead.
+Rejected by the founder by name. If a request seems to call for one, say so and
+propose the in-system alternative.
 
-1. Bouncing or physics ball animations of any kind.
-2. Circle or porthole crops on photos or cards.
+1. Physics or bouncing animation anywhere except the homepage Toy Box hero.
+2. Circle or porthole crops on photos of people.
 3. Blurred image backgrounds.
-4. Monospace type in navigation or headings.
-5. Scrolling marquees of text or artist names. The /brands client-logo strip is the
-   single sanctioned carousel.
+4. Monospace in navigation, headings, body or buttons.
+5. Scrolling marquees of text or artist names (the /brands logo strip is the one
+   sanctioned carousel).
 6. "Pause motion" UI buttons.
-7. Visible frames or borders around content sections.
+7. Visible frames or boxed panels around content sections.
 8. Pure white `#FFFFFF` or pure black `#000000` surfaces.
 9. Red as a background, panel, or button fill.
-10. Em dashes in any copy.
-11. Childish or forced playfulness. If an idea needs the word "fun" to justify it, cut it.
-12. Second decorative motifs, textures, gradients, or drop shadows. One soft hover
-    shadow token exists and that is the ceiling.
+10. Em dashes or en dashes in any copy.
+11. Childish or forced playfulness: mascots, faces on the toys, confetti.
+12. Second decorative motifs, textures, gradients, drop shadows. The retired cream
+    ground and contour rings count as second motifs.
 
 ## Self-check before delivering
 
-Run through this. It catches nearly every real failure.
-
-- Is the ground `#EEE7D7` rather than white, and is there no `#FFFFFF` or `#000000`
-  surface anywhere?
-- Is every red instance a mark, a word, a dot, or an arrow, with no red fills, and no
-  more than one red element competing per viewport?
-- Are corners square, apart from circles and the 7% / 5.6% photo tiles?
-- Are sections separated by space and typography rather than boxes or borders?
-- Is all display type uppercase Jost, with mono confined to data fragments?
-- Is there exactly one motion payoff on the surface, and does it respect
-  `prefers-reduced-motion`?
-- On web, is the red dot cursor present, and has no stylesheet reintroduced
-  `cursor: pointer`?
-- Are partner logos recolored to ink rather than shown in brand colors?
-- Does the copy contain zero em dashes, and does the wordmark carry a red period?
+- Is the ground `#E4E4DF`, with no white, cream or pure black surface anywhere?
+- Is every red instance a full stop, an arrow, a dot or the one red toy, with no red
+  fills and no two reds competing in a viewport?
+- Is display type Jost 800 uppercase, with mono confined to small labels?
+- Are rules 1px ink, sections frameless, and corners square apart from photo tiles,
+  circles and toys?
+- If the toys appear, are they the five solid shapes in the set colours, moving only
+  in a homepage hero and still everywhere else?
+- Does everything respect `prefers-reduced-motion`?
+- On web, is the red dot cursor present with no `cursor: pointer` sneaking back?
+- Are partner logos greyscale or ink, never brand colors?
+- Zero em or en dashes in the copy, and a red full stop on the wordmark?
 - Read the Never list once more against what you built.

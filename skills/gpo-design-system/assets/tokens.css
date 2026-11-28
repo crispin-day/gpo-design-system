@@ -1,129 +1,133 @@
-/* Good People Only: A State of Play
-   Paste-ready token block. Everything here is sanctioned by the brand guide.
-
-   Deliberately NOT included: the neutral grey ramp (--gray-50 .. --gray-950),
-   --true-black and --true-white. Those exist in the live site's globals.css as
-   leftovers from a white-ground design. On cream they sit near 1:1 contrast and
-   vanish, and pure black and white surfaces are on the Never list. If you need a
-   secondary text color, use --dim. If you need a hairline, use --border-1/2. */
+/* Good People Only: Toy Box. Paste-ready tokens.
+   Load the fonts first:
+   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+   Values match app/globals.css and app/components/site.module.css on
+   www.goodpeopleonly.com. Nothing is pure black or pure white. */
 
 :root {
-  /* Palette. Nothing is pure black or pure white; the ground is always cream. */
-  --ink: #1A1A18;        /* text, rules, logo, recolored partner logos. 14.9:1 on paper */
-  --paper: #EEE7D7;      /* the ground */
-  --paper-2: #E7DFCB;    /* deeper cream for subtle layering */
-  --red: #D0130F;        /* punctuation only. 4.51:1, so marks and large/bold text */
-  --green: #00712C;      /* reserve accent, almost never used */
-  --dim: #5F5B50;        /* secondary text, body-safe at 5.50:1 */
-  --border-1: #DBD3BE;   /* hairline on cream, sparingly */
-  --border-2: #C6BCA2;   /* stronger hairline on cream */
-  --accent: var(--red);
+  /* colour */
+  --paper: #E4E4DF;      /* newsprint: the ground, every surface */
+  --paper-2: #D9D9D2;    /* photo wells and placeholders */
+  --ink: #1A1A18;        /* text, rules, logo, toys, buttons, footer: 13.66:1 */
+  --body-copy: #3D3D37;  /* long-form body text: 8.57:1 */
+  --dim: #56564F;        /* kickers, labels, captions: 5.80:1 */
+  --red: #D0130F;        /* punctuation only, large or bold marks: 4.35:1 */
+  --grey: #B9B9B1;       /* the disc toy, field underlines. Never text. */
+  --hair: #C6C6BE;       /* hairlines between list rows. Never text. */
+  --green: #00712C;      /* reserve. Not used on the site. */
+  --on-ink: #C9C9C2;     /* footer text on the ink bar: 10.47:1 */
 
-  /* Type. Jost carries the identity (an open revival of Futura).
-     Mono is for data fragments only: timestamps, catalogue numbers. */
+  /* type */
   --font-display: "Jost", "Futura", "Avenir Next", "Century Gothic", system-ui, sans-serif;
-  --font-sans:    "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
-  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --fw-display: 700;
+  --font-sans: "Jost", "Futura", "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fw-display: 800;
 
-  --text-xs: 12px;   --text-sm: 14px;   --text-base: 16px; --text-md: 18px;
-  --text-lg: 22px;   --text-xl: 28px;   --text-2xl: 36px;  --text-3xl: 48px;
-  --text-4xl: 64px;  --text-5xl: 88px;  --text-6xl: 128px; --text-7xl: 180px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 22px;
+  --text-xl: 28px;
+  --text-2xl: 36px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
+  --text-5xl: 88px;
+  --text-6xl: 128px;
 
-  --lh-tight: 0.95; --lh-snug: 1.08; --lh-normal: 1.35; --lh-relaxed: 1.55;
-  --tr-tight: -0.02em; --tr-normal: 0; --tr-wide: 0.04em;
-  --tr-wider: 0.12em;  --tr-widest: 0.22em;
+  --display: clamp(48px, 7vw, 96px);      /* page titles */
+  --wordmark: clamp(24px, 5vw, 76px);     /* hero GOOD PEOPLE ONLY. */
+  --row-title: clamp(30px, 4.4vw, 56px);  /* list row names */
 
-  /* Spacing */
-  --space-0: 0;     --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
-  --space-4: 16px;  --space-5: 24px;  --space-6: 32px;  --space-7: 48px;
-  --space-8: 64px;  --space-9: 96px;  --space-10: 128px; --space-11: 192px;
+  /* space and shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 192px;
+  --radius-tile: 12px;   /* roster photo tiles only; everything else is square */
 
-  /* Corners are square. The exceptions are circles and the photo-tile
-     superellipse (7% / 5.6%), which is set on the element, not from a token. */
-  --radius-0: 0px; --radius-sm: 2px; --radius-md: 4px;
-  --radius-pill: 999px; --radius-circle: 50%;
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.4, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
 
-  /* One soft hover shadow is the ceiling for the whole system. */
-  --shadow-none: none;
-  --shadow-hover: 0 12px 40px -12px rgb(0 0 0 / 0.18);
-  --shadow-press: 0 2px 8px -2px rgb(0 0 0 / 0.12);
-
-  --ease-snap:  cubic-bezier(0.2, 0.9, 0.2, 1);
-  --ease-in:    cubic-bezier(0.6, 0, 0.8, 0.2);
-  --ease-out:   cubic-bezier(0.2, 0.8, 0.4, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --dur-instant: 80ms; --dur-fast: 160ms; --dur-base: 240ms;
-  --dur-slow: 480ms;   --dur-slowest: 900ms;
-
-  --max-w: 1440px;
-  --max-w-read: 680px;
-  --page-pad-x: clamp(16px, 3vw, 40px);
+  /* layout */
+  --max-w: 1520px;
+  --page-pad-x: clamp(16px, 2.8vw, 40px);
 }
 
-/* The ground. Every surface is cream. */
-html, body {
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--lh-relaxed);
+  -webkit-font-smoothing: antialiased;
+  /* One cursor everywhere: a 10px red dot. */
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="5" fill="%23D0130F"/></svg>') 5 5, auto;
 }
 
-/* Cursor system: one red dot, everywhere. Clickable elements signal through
-   their own hover states, never through a cursor change, so the dot is the
-   visitor's single consistent presence in the paper world. */
-body {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><circle cx="6" cy="6" r="5" fill="%23D0130F"/></svg>') 6 6, auto;
-}
 a, button, [role='button'], summary, label, select {
-  cursor: inherit; /* the UA stylesheet's hand would otherwise beat the dot */
+  cursor: inherit; /* the UA stylesheet's hand on links would beat the dot */
+}
+input, textarea, [contenteditable] { cursor: text; }
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
 }
 
-/* Display voice: uppercase Jost. Sentence-case display is not used. */
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
+/* The voices */
+.kick {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  letter-spacing: -0.025em;
-  line-height: var(--lh-tight);
+  color: var(--dim);
+}
+.big {
+  margin: 18px 0 0;
+  font-size: var(--display);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
+.big .d { color: var(--red); } /* the full stop on a statement headline */
+.lead { margin: 28px 0 0; max-width: 540px; font-size: 18px; line-height: 1.55; color: var(--body-copy); }
+.mono-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--dim); }
 
-/* Tracked caps label: kickers, eyebrows, section labels. */
-.label {
-  font-size: var(--text-xs);
+/* 1px ink rule: closes every page head and the nav bar */
+.rule { border: 0; border-top: 1px solid var(--ink); margin: 0; }
+
+/* Button: ink fill, square, arrow nudges on hover */
+.btn {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  letter-spacing: var(--tr-widest);
-  color: var(--dim);
-  font-weight: 500;
 }
-
-/* Red is punctuation. This is the sanctioned way to emphasize one word. */
-.mark { color: var(--red); }
-
-/* The wordmark's period is always red, the words always ink. */
-.wordmark-period { color: var(--red); }
-
-/* The only heavy rule in the system: structural breaks. */
-.rule-structural { border-top: 2px solid var(--ink); }
-
-/* Link hover: a 1px underline grows left to right. */
-a {
-  color: inherit;
-  text-decoration: none;
-  background-image: linear-gradient(var(--ink), var(--ink));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size var(--dur-base) var(--ease-out);
-}
-a:hover { background-size: 100% 1px; }
+.btn span { transition: translate var(--dur-base) var(--ease); }
+.btn:hover span { translate: 3px -3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

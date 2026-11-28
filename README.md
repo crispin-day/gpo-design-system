@@ -1,6 +1,6 @@
 # GPO Design System
 
-The Good People Only brand and style guide, **A State of Play**, packaged as a Claude
+The Good People Only brand and style guide, **Toy Box**, packaged as a Claude
 Code plugin so any Claude environment can load it on demand.
 
 It is self-contained. A machine with this plugin installed needs neither the GPO HQ
@@ -36,16 +36,16 @@ Any environment that reads skills from a directory can use this directly. Copy
 
 | Path | What it is |
 |---|---|
-| `skills/gpo-design-system/SKILL.md` | The operative rules: color, type, logo, motif, layout, motion, cursor, copy, and the Never list |
+| `skills/gpo-design-system/SKILL.md` | The operative rules: color, type, logo, the Toy Box motif, layout, components, motion, cursor, copy, and the Never list |
 | `references/brand-guide.md` | The full source guide, verbatim |
-| `references/implementation.md` | How the live site wires it up, and which tokens in the code are leftovers not to use |
+| `references/implementation.md` | How the live site wires it up, where each piece lives, and the older token names still in the code |
 | `assets/tokens.css` | Paste-ready `:root` block, cursor and type rules included |
 | `assets/starter.html` | Correct page skeleton to build from |
 | `assets/logos/` | Logo and wordmark files |
 
 ## Source of truth
 
-The canonical document is `STATE-OF-PLAY-BRAND-GUIDE.md` in the `good-people-only`
+The canonical document is `TOY-BOX-BRAND-GUIDE.md` in the `good-people-only`
 repo, which is the site itself. `references/brand-guide.md` here is a copy. If the
 canonical guide changes, re-copy it and bump the version in
 `.claude-plugin/plugin.json`.
