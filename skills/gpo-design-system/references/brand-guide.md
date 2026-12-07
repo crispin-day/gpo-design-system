@@ -122,7 +122,7 @@ Sizes scale with the box: `s = clamp(0.42, width / 1440, 1)`. Shapes are solid f
 
 - The hero fills the screen under the nav (`100svh` minus the nav height, minimum 520px).
 - With a mouse, the logo replaces the cursor and follows the pointer (eased, 0.55 per frame), knocking the toys. Toys bounce off the box walls (0.8 restitution) and off each other, drift to rest with friction, and spin when struck off-centre. When the pointer leaves, the logo eases home.
-- On touch, the logo rests and a tap nudges whatever is near the finger.
+- On touch, the logo snaps to the finger when it lands, follows it as it drags (knocking the toys exactly as a mouse does) and eases home when the finger lifts. The hero takes the drag, so the page scrolls from the nav bar and footer.
 - With `prefers-reduced-motion`, the box is drawn once, still, and the normal cursor stays.
 - The words sit at bottom left above the toys: kicker "Surround yourself with", wordmark "GOOD PEOPLE ONLY." Each carries a hard **newsprint outline** (SVG text, stroke painted under the fill: 7px on the wordmark, 2px on the kicker), clipped so pointed letters (W, N) square off level with the rest of the outline. Never stacked text-shadows (they stair-step) and never `-webkit-text-stroke` (it spikes).
 - Triple-click or triple-tap on the hero opens the staff portal. Do not remove it.

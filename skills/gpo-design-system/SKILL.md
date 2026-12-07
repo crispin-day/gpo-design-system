@@ -124,9 +124,10 @@ The single graphic device: **five solid toys**. Squircle (ink, 26% radius), disc
 (grey), triangle (ink), half-disc (red, flat side down), pill (ink). Solid fills only:
 no outlines, gradients, shadows, faces or texture.
 
-On the homepage hero they move under physics: with a mouse, the logo replaces the
-cursor and knocks them about; on touch a tap nudges them; under reduced motion they
-are drawn once and stay still. That hero is the system's one motion moment.
+On the homepage hero they move under physics, colliding on their real outlines:
+with a mouse, the logo replaces the cursor and knocks them about; on touch, the logo
+snaps to the finger, follows the drag and eases home on lift; under reduced motion
+they are drawn once and stay still. That hero is the system's one motion moment.
 
 Everywhere else the toys may appear still, as composed solid shapes anchoring a cover,
 slide or divider. One box per surface, maximum. They never move anywhere else.
