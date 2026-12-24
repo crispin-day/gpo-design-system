@@ -103,14 +103,17 @@ rhythm is setup and punchline: kicker "Surround yourself with" hands off to
 ## Logo
 
 A solid ink disc with **GOOD** stacked as **GO / OD** knocked out, so the ground shows
-through. The logo contains no white, ever. On ink, use the white disc.
+through. The logo contains no white, ever. On ink, use the one-color disc
+(`logo-circle-black.png`): the disc sinks into the ink and the letters carry it.
 
 | File (`assets/logos/`) | Use on |
 |---|---|
 | `logo-knockout.png` | Newsprint and light grounds. The default. |
-| `logo-circle-black.png` | Favicon source, one-color contexts. |
-| `logo-circle-white.png` | Ink and dark grounds. |
+| `logo-circle-black.png` | Ink and dark grounds, favicon source, one-color contexts. |
 | `wordmark-good-black.png` / `-white.png` | Rare, small lockups. |
+
+There is no white-disc GPO logo. A white disc with black GOOD letters is the Good
+Merch Only logo: never use it in GPO material.
 
 Clear space 25% of the diameter. Minimum 24px (the nav uses 32px). Never recolor it
 red or green, never put a white plate behind it. In the nav it turns one revolution on

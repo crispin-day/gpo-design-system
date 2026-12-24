@@ -24,19 +24,18 @@ Three behaviors define the system:
 
 ## 2. Logo
 
-The mark is a solid ink disc with **GOOD** stacked as **GO / OD** knocked out of it, so the ground shows through the letterforms. The knockout is the point: the logo has no white in it, ever. On newsprint, newsprint shows through; on ink, use the white-disc variant.
+The mark is a solid ink disc with **GOOD** stacked as **GO / OD** knocked out of it, so the ground shows through the letterforms. The knockout is the point: the logo has no white in it, ever. On newsprint, newsprint shows through; on ink, use the one-color disc (`logo-circle-black.png`), whose disc sinks into the ink. There is no white-disc GPO logo: a white disc with black GOOD letters is the Good Merch Only logo, so it never appears in GPO material.
 
-<img src="public/logo-knockout.png" width="130" alt="Knockout logo: ink disc with GOOD cut out"> &nbsp;&nbsp; <img src="public/logo-circle-black.png" width="130" alt="One-color black and white disc"> &nbsp;&nbsp; <img src="public/logo-circle-white.png" width="130" alt="White disc for ink and dark grounds">
+<img src="public/logo-knockout.png" width="130" alt="Knockout logo: ink disc with GOOD cut out"> &nbsp;&nbsp; <img src="public/logo-circle-black.png" width="130" alt="One-color black and white disc">
 
-*Left to right: knockout (default, on newsprint), one-color disc, white disc (for ink grounds; shown here on a light page, so it reads faint by design).*
+*Left to right: knockout (default, on newsprint), one-color disc (for ink grounds and one-color contexts).*
 
 **Files** (in `public/` of the site repo):
 
 | File | What it is | Use on |
 |---|---|---|
 | `logo-knockout.png` | Ink disc, letters knocked out (transparent) | Newsprint and light grounds. Default. Also the hero cursor. |
-| `logo-circle-black.png` | Black-and-white disc | Favicon source, one-color contexts |
-| `logo-circle-white.png` | White disc | Ink and dark grounds |
+| `logo-circle-black.png` | Black-and-white disc | Ink and dark grounds, favicon source, one-color contexts |
 | `wordmark-good-black.png` / `-white.png` | GOOD wordmark alone | Rare, small lockups |
 
 **Rules**
