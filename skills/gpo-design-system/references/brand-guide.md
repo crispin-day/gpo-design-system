@@ -135,7 +135,7 @@ Sizes scale with the box: `s = clamp(0.42, width / 1440, 1)`. Shapes are solid f
 
 - Max content width 1520px; page padding `clamp(16px, 2.8vw, 40px)`.
 - **Page head:** kicker, then display title 18px below, then an optional lead 24px below. Head padding `clamp(48px, 5vw, 80px)` top, `clamp(36px, 4vw, 56px)` bottom. Keep it compact: on Brands the head, button and logo strip fit one laptop screen (1440 by 800 and up).
-- **Rules are 1px ink.** A full-bleed 1px ink rule closes every page head and the nav bar. Hairlines (`--hair`) separate rows inside lists. There is no 2px rule.
+- **Rules are 1px ink, and the nav bar has the only full-width one.** Page heads end in space, not a rule: a second line under the nav reads as a double line when the page scrolls (owner, December 2026). Hairlines (`--hair`) separate rows inside lists. There is no 2px rule.
 - **Frameless sections.** Sections separate by space and rules, not boxes or panels.
 - **Corners:** square everywhere except roster photo tiles (12px radius), circles, and the toy shapes. Buttons are square.
 - **Grids:** roster 5 columns (3 under 1100px, 2 under 640px), gaps 48px row / 28px column. About and Contact are two columns (1 under 800px).

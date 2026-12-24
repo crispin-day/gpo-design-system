@@ -109,8 +109,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .lead { margin: 28px 0 0; max-width: 540px; font-size: 18px; line-height: 1.55; color: var(--body-copy); }
 .mono-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--dim); }
 
-/* 1px ink rule: closes every page head and the nav bar */
-.rule { border: 0; border-top: 1px solid var(--ink); margin: 0; }
 
 /* Button: ink fill, square, arrow nudges on hover */
 .btn {

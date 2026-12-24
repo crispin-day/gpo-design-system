@@ -139,8 +139,9 @@ text-shadows (they stair-step) and never `-webkit-text-stroke` (it spikes on W a
 ## Layout
 
 - Max width 1520px. Page padding `clamp(16px, 2.8vw, 40px)`.
-- Page head: kicker, display title 18px below, optional lead 24px below, then a
-  full-bleed **1px ink rule**. The nav bar has the same 1px rule. There is no 2px rule.
+- Page head: kicker, display title 18px below, optional lead 24px below, then space.
+  The nav bar's **1px ink rule** is the only full-width line: a second one under the
+  nav reads as a double line on scroll. There is no 2px rule.
 - Frameless sections: space and rules separate, never boxes or panels.
 - Hairlines (`--hair`) separate rows inside lists only.
 - Corners are square. Exceptions: roster photo tiles (12px), circles, the toys.
