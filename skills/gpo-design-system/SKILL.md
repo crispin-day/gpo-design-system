@@ -91,7 +91,7 @@ navigation, headings, body or buttons.
 | Hero wordmark | Jost 800, UPPERCASE, `clamp(24px, 5vw, 76px)`, tracking 0.06em, ink with red full stop |
 | Kicker | Jost 500, UPPERCASE, 12px, tracking 0.24em, `--dim` |
 | Nav and button | Jost 600, UPPERCASE, 13px, tracking 0.22em to 0.24em |
-| Lead | Jost 400, 18px, line-height 1.55, `--body-copy`, max 540px |
+| Lead (standfirst) | Jost 400, `clamp(18px, 1.45vw, 21px)`, line-height 1.5, `--body-copy`, max 38em (about 800px), three to five lines |
 | Body | Jost 400, 16 to 17px, line-height 1.65 to 1.7, `--body-copy` |
 | Mono label | JetBrains Mono 11px, tracking 0.24em, `--dim` |
 
@@ -139,7 +139,7 @@ text-shadows (they stair-step) and never `-webkit-text-stroke` (it spikes on W a
 ## Layout
 
 - Max width 1520px. Page padding `clamp(16px, 2.8vw, 40px)`.
-- Page head: kicker, display title 18px below, optional lead 28px below, then a
+- Page head: kicker, display title 18px below, optional lead 24px below, then a
   full-bleed **1px ink rule**. The nav bar has the same 1px rule. There is no 2px rule.
 - Frameless sections: space and rules separate, never boxes or panels.
 - Hairlines (`--hair`) separate rows inside lists only.

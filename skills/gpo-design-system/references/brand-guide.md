@@ -90,7 +90,7 @@ One family carries the identity: **Jost** (Google Fonts, variable weight). It is
 | Artist name | Jost 800, UPPERCASE, `clamp(44px, 6vw, 68px)`, line-height 0.95 | Artist page headings |
 | Kicker | Jost 500, UPPERCASE, 12px, letter-spacing 0.24em, `--dim` | "GOOD PEOPLE ARTIST MANAGEMENT" above a title |
 | Nav / button label | Jost 600, UPPERCASE, 13px, letter-spacing 0.22em to 0.24em | "MANAGEMENT", "VISIT GOOD PEOPLE CULTURE ↗" |
-| Lead | Jost 400, 18px, line-height 1.55, `--body-copy`, max-width 540px | The intro under a page title |
+| Lead (standfirst) | Jost 400, `clamp(18px, 1.45vw, 21px)`, line-height 1.5, `--body-copy`, max-width 38em (about 800px) | The intro under a page title: three to five long lines |
 | Body | Jost 400, 16 to 17px, line-height 1.65 to 1.7, `--body-copy` | Bios, About |
 | Mono label | JetBrains Mono, 11px, letter-spacing 0.22em to 0.24em, `--dim` | "STATEMENT", "01", "← LABEL" |
 | Tile caption | Jost 600 16px name; Jost 500 10px uppercase 0.2em genre in `--dim` | Roster grid |
@@ -134,7 +134,7 @@ Sizes scale with the box: `s = clamp(0.42, width / 1440, 1)`. Shapes are solid f
 ## 6. Layout & composition
 
 - Max content width 1520px; page padding `clamp(16px, 2.8vw, 40px)`.
-- **Page head:** kicker, then display title 18px below, then an optional lead 28px below. Head padding `clamp(56px, 7vw, 100px)` top, `clamp(40px, 5vw, 72px)` bottom.
+- **Page head:** kicker, then display title 18px below, then an optional lead 24px below. Head padding `clamp(48px, 5vw, 80px)` top, `clamp(36px, 4vw, 56px)` bottom. Keep it compact: on Brands the head, button and logo strip fit one laptop screen (1440 by 800 and up).
 - **Rules are 1px ink.** A full-bleed 1px ink rule closes every page head and the nav bar. Hairlines (`--hair`) separate rows inside lists. There is no 2px rule.
 - **Frameless sections.** Sections separate by space and rules, not boxes or panels.
 - **Corners:** square everywhere except roster photo tiles (12px radius), circles, and the toy shapes. Buttons are square.
